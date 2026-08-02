@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nova_pulse/models/task_model.dart';
 import 'package:nova_pulse/providers/task_provider.dart';
 import 'package:nova_pulse/providers/pomodoro_provider.dart';
+import 'package:nova_pulse/providers/health_provider.dart';
 
 void main() {
   group('TaskProvider Tests', () {
@@ -61,6 +62,32 @@ void main() {
       pomodoroProvider.switchMode(PomodoroMode.shortBreak);
       expect(pomodoroProvider.mode, PomodoroMode.shortBreak);
       expect(pomodoroProvider.secondsRemaining, PomodoroProvider.shortBreakDuration);
+    });
+  });
+
+  group('HealthProvider Tests', () {
+    late HealthProvider healthProvider;
+
+    setUp(() {
+      healthProvider = HealthProvider();
+    });
+
+    test('Water intake logging', () {
+      final initialGlasses = healthProvider.waterGlassesDrank;
+      healthProvider.addWaterGlass();
+      expect(healthProvider.waterGlassesDrank, initialGlasses + 1);
+      expect(healthProvider.waterMlDrank, (initialGlasses + 1) * 250);
+    });
+
+    test('Mood check-in state', () {
+      healthProvider.setMood(MoodType.calm);
+      expect(healthProvider.currentMood, MoodType.calm);
+    });
+
+    test('Log steps and calories', () {
+      final initialSteps = healthProvider.stepsCount;
+      healthProvider.logSteps(1000);
+      expect(healthProvider.stepsCount, initialSteps + 1000);
     });
   });
 }

@@ -7,6 +7,7 @@ import 'dashboard/dashboard_view.dart';
 import 'tasks/kanban_view.dart';
 import 'pomodoro/pomodoro_view.dart';
 import 'analytics/analytics_view.dart';
+import 'health/health_view.dart';
 
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
@@ -23,6 +24,7 @@ class _MainLayoutState extends State<MainLayout> {
     KanbanView(),
     PomodoroView(),
     AnalyticsView(),
+    HealthView(),
   ];
 
   @override
@@ -82,6 +84,11 @@ class _MainLayoutState extends State<MainLayout> {
                   icon: Icon(Icons.bar_chart_outlined),
                   activeIcon: Icon(Icons.bar_chart),
                   label: 'Analytics',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.favorite_outline),
+                  activeIcon: Icon(Icons.favorite),
+                  label: 'Health',
                 ),
               ],
             )
@@ -223,6 +230,12 @@ class _MainLayoutState extends State<MainLayout> {
             icon: Icons.bar_chart_outlined,
             activeIcon: Icons.bar_chart,
             label: 'Analytics',
+          ),
+          _buildNavItem(
+            index: 4,
+            icon: Icons.favorite_outline,
+            activeIcon: Icons.favorite,
+            label: 'Health & Wellness',
           ),
           const Spacer(),
           Padding(
