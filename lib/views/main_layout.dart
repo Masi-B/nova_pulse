@@ -8,6 +8,7 @@ import 'tasks/kanban_view.dart';
 import 'pomodoro/pomodoro_view.dart';
 import 'analytics/analytics_view.dart';
 import 'health/health_view.dart';
+import 'widgets/connectivity_banner.dart';
 
 class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
@@ -34,29 +35,31 @@ class _MainLayoutState extends State<MainLayout> {
     final isDesktop = MediaQuery.of(context).size.width >= 768;
 
     return Scaffold(
-      body: Column(
-        children: [
-          // Global Top Header Bar
-          _buildHeaderBar(context, themeProvider, taskProvider),
+      body: ConnectivityBanner(
+        child: Column(
+          children: [
+            // Global Top Header Bar
+            _buildHeaderBar(context, themeProvider, taskProvider),
 
-          // Body Content with Sidebar / Navigation Rail
-          Expanded(
-            child: Row(
-              children: [
-                if (isDesktop) _buildNavigationRail(context),
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
-                    child: KeyedSubtree(
-                      key: ValueKey<int>(_selectedIndex),
-                      child: _views[_selectedIndex],
+            // Body Content with Sidebar / Navigation Rail
+            Expanded(
+              child: Row(
+                children: [
+                  if (isDesktop) _buildNavigationRail(context),
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 250),
+                      child: KeyedSubtree(
+                        key: ValueKey<int>(_selectedIndex),
+                        child: _views[_selectedIndex],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       bottomNavigationBar: !isDesktop
           ? BottomNavigationBar(
@@ -161,6 +164,10 @@ class _MainLayoutState extends State<MainLayout> {
           ),
 
           const SizedBox(width: 12),
+
+          // Connectivity Status Indicator Badge
+          const ConnectivityStatusBadge(),
+          const SizedBox(width: 8),
 
           // Theme Switcher Toggle Button
           IconButton(

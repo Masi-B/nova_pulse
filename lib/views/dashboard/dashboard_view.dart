@@ -29,7 +29,7 @@ class DashboardView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Welcome back, Alex 👋',
+                      'Welcome back, Masi👋',
                       style: Theme.of(context).textTheme.displayLarge?.copyWith(
                             fontSize: 26,
                           ),
